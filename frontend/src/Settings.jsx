@@ -8,7 +8,7 @@ const THEME_OPTIONS = [
   { value: 'system', label: 'System' },
 ]
 
-function Settings({ session, pushWarning, signOut }) {
+function Settings({ session, pushWarning, signOut, onOpenDrafts }) {
   const [theme, setTheme] = useState(getStoredTheme)
 
   const handleThemeChange = (value) => {
@@ -31,6 +31,12 @@ function Settings({ session, pushWarning, signOut }) {
           <span className="settings-sub">{session.user.email} · Signed in with Google</span>
         </div>
       </div>
+
+      <p className="section-label">WhatsApp</p>
+      <button type="button" className="settings-link" onClick={onOpenDrafts}>
+        WhatsApp drafts
+        <span aria-hidden="true">›</span>
+      </button>
 
       <p className="section-label">Appearance</p>
       <div className="theme-toggle" role="group" aria-label="Theme">

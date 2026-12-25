@@ -1,0 +1,68 @@
+.drafts-back {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--emerald-text);
+}
+.drafts-hint,
+.draft-meta {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+.drafts-error {
+  color: var(--brick-text);
+}
+.drafts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.draft-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  text-align: left;
+}
+.draft-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.draft-label {
+  margin: 10px 0 2px;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.draft-text {
+  margin: 0;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.draft-reply {
+  background: var(--emerald-tint);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.draft-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.drafts-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}

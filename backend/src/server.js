@@ -13,6 +13,7 @@ const voiceNotesRouter = require('./routes/voiceNotes');
 const savedFiltersRouter = require('./routes/savedFilters');
 const listingsRouter = require('./routes/listings');
 const activityRouter = require('./routes/activity');
+const whatsappDraftsRouter = require('./routes/whatsappDrafts');
 
 const app = express();
 
@@ -70,6 +71,7 @@ app.use('/api/follow-ups', authLimiter, followUpsRouter);
 app.use('/api/push-subscriptions', authLimiter, pushSubscriptionsRouter);
 app.use('/api/saved-filters', authLimiter, savedFiltersRouter);
 app.use('/api/activity', authLimiter, activityRouter);
+app.use('/api/whatsapp-drafts', authLimiter, whatsappDraftsRouter);
 
 // Tighter limiter specifically on voice-note uploads (cost/abuse control on
 // top of the per-file size cap) — applied only to the POST route below.

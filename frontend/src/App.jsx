@@ -12,6 +12,7 @@ import ListingForm from './ListingForm'
 import CallLogPrompt from './CallLogPrompt'
 import BottomNav from './BottomNav'
 import Settings from './Settings'
+import WhatsAppDrafts from './WhatsAppDrafts'
 import { setupPushNotifications } from './push'
 import './App.css'
 
@@ -34,7 +35,7 @@ function App() {
 }
 
 // view:
-//   'today' | 'list' | 'settings' | 'followups' | 'listings'
+//   'today' | 'list' | 'settings' | 'followups' | 'listings' | 'drafts'
 //   | { add: true, returnTo }
 //   | { detail: contactId, returnTo }
 //   | { edit: contactId, returnTo: 'detail', detailReturnTo }
@@ -134,7 +135,7 @@ function Dashboard({ session, signOut }) {
     if (v === 'list') return 'contacts'
     if (v === 'followups') return 'followups'
     if (v === 'listings') return 'listings'
-    if (v === 'settings') return 'settings'
+    if (v === 'settings' || v === 'drafts') return 'settings'
     return null
   }
   const navActive = navKeyFor(actualTopLevel)
@@ -200,7 +201,14 @@ function Dashboard({ session, signOut }) {
             onSelect={(id) => setView({ listingDetail: id, returnTo: 'listings' })}
           />
         ) : view === 'settings' ? (
-          <Settings session={session} pushWarning={pushWarning} signOut={signOut} />
+          <Settings
+            session={session}
+            pushWarning={pushWarning}
+            signOut={signOut}
+            onOpenDrafts={() => setView('drafts')}
+          />
+        ) : view === 'drafts' ? (
+          <WhatsAppDrafts session={session} onBack={() => setView('settings')} />
         ) : (
           <ContactList
             key={listKey}
